@@ -1,6 +1,3 @@
-# Daily Revenue Extraction
+# TDS GA6 Night Chart Report
 
-Extracted exact whole-dollar daily revenue values (`D01`–`D12`) for assignment `1e111a6f1dc10cfbbfdc4618`.
-
-- `report.json`: structured output mapping date codes to whole-dollar integers.
-- `extract.txt`: reproducible extraction script.
+Extracts exact whole-dollar daily revenue values (`D01`–`D12`) from the interactive Revenue Observatory bar chart (`assignment`: `ba95a464c6c82284abf0b3cc`) into `report.json`.

@@ -1,20 +1,3 @@
-Reproducible extraction procedure:
-1. Open the interactive chart page from the assignment and save/read its HTML source.
-2. Parse the embedded `const {type,points} = {...};` JSON payload containing `label`, `bucket`, and base64 `image/png` tooltip sprites for D01..D12.
-3. Decode each base64 PNG, invert if dark-background, upscale 3x with nearest-neighbor resampling, and assemble into a composite verification grid (`chart_grid.png`).
-4. Read the 5x7 pixel-font digits visually (cross-checking each against `round(value / 5000) == bucket`) and write `report.json`.
-
-Python snippet to decode and composite the PNGs:
-```python
-import re, json, base64
-from pathlib import Path
-from PIL import Image, ImageOps, ImageDraw
-
-html = Path("chart.html").read_text()
-data = json.loads(re.search(r"const \{type,points\}=(\{.*?\});", html).group(1))
-files = []
-for p in data["points"]:
-    out = Path(f"{p['label']}.png")
-    out.write_bytes(base64.b64decode(p["image"].split(",", 1)[1]))
-    files.append((p["label"], p["bucket"], out))
-```
+1. Open the interactive chart page and parse the embedded `points` JSON array from the `<script type="module">` block.
+2. Base64-decode each point's `data:image/png;base64,...` tooltip image for `D01` through `D12`.
+3. Render the decoded 5-digit bitmap PNGs at 3x scale and read the exact whole-dollar integers into `report.json` under `values` alongside the `assignment` ID.
